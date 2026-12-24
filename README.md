@@ -1,87 +1,83 @@
-# 📚 ReadTogether
+﻿# ReadTogether
 
-**ReadTogether** is a social reading platform designed to connect book lovers and make reading a more interactive and collaborative experience.
+A bilingual social reading web app that helps readers discover books, join reading groups, chat with other readers, organize a personal shelf, and arrange book swaps.
 
-Users can explore books, join reading communities, communicate through real-time chat, organize their personal bookshelves, and exchange books with other readers.
+**Languages:** English and Arabic (including right-to-left layout)  
+**Stack:** HTML, CSS, JavaScript, PHP, and MySQL  
+**Project type:** Local web application / learning project
 
-## ✨ Features
+## Features
 
-- 📖 **Book Library:** Browse books with covers, descriptions, search, and filters.
-- 👥 **Reading Groups:** Create, join, and manage reading groups.
-- 💬 **Real-Time Chat:** Public chat rooms, book-specific discussions, and private messaging.
-- ⏱️ **Reading Timer:** Manage focused reading sessions.
-- 📚 **Personal Bookshelf:** Organize books into Want to Read, Currently Reading, and Finished using drag and drop.
-- 🔄 **Book Exchange:** List books for exchange and manage swap requests.
-- 👤 **User Accounts:** Registration, login, profile management, and profile pictures.
-- 🌐 **Bilingual Interface:** English and Arabic support with RTL layout.
-- 🌓 **Theme Customization:** Light and dark modes.
-- 🤖 **Reading Assistant:** A keyword-based chatbot to help users navigate the platform.
+- Browse a seeded book catalogue with search, filters, cover previews, and book details.
+- Create and join reading groups, with a focus timer for group reading sessions.
+- Use community, book-specific, and private chat rooms.
+- Organize books into Want to Read, Currently Reading, and Finished shelves.
+- List books for swapping and send or respond to swap requests.
+- Register, sign in, and edit a profile, including an optional avatar.
+- Switch between English and Arabic, light and dark themes.
+- Use the built-in keyword-based reading helper.
 
-## 🛠️ Technologies Used
+## Requirements
 
-- HTML5
-- CSS3
-- JavaScript
-- PHP
-- MySQL
-- AJAX (JSON & XML)
-- XAMPP / Apache
+- XAMPP (Apache, PHP, and MySQL/MariaDB)
+- A modern browser with JavaScript enabled
 
-## 🚀 Installation & Setup
+This project uses PHP endpoints and a MySQL database. Opening the HTML files directly from disk will not enable the account, chat, group, shelf, or swap features.
 
-1. Install [XAMPP](https://www.apachefriends.org/).
-2. Start Apache and MySQL.
-3. Clone or download this repository.
-4. Place the `ReadTogether` folder inside `htdocs`.
-5. Open phpMyAdmin.
-6. Import `database/schema.sql` to create the database.
-7. Configure the database connection in `php/db.php` if necessary.
-8. Open the application in your browser:
+## Run locally with XAMPP
 
-   `http://localhost/ReadTogether/index.html`
+1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+2. Copy this project folder into XAMPP's `htdocs` directory. The expected path is:
 
-## 🗂️ Project Structure
+   ```text
+   C:\xampp\htdocs\ReadTogether
+   ```
+
+3. In phpMyAdmin, import [`database/schema.sql`](database/schema.sql) to create and seed the `readtogether` database.
+   > **Important:** The SQL file starts with `DROP DATABASE IF EXISTS readtogether`. Importing it deletes an existing database with that name before recreating it. Back up any data you need first.
+4. If your local MySQL settings differ from the XAMPP defaults, update the connection values near the top of [`php/db.php`](php/db.php). The included `root` user with an empty password is intended only for a local XAMPP setup.
+5. Open the app in your browser:
+
+   ```text
+   http://localhost/ReadTogether/index.html
+   ```
+
+   If Apache uses a different port, include that port in the URL (for example, `http://localhost:8080/ReadTogether/index.html`).
+
+## Project structure
 
 ```text
 ReadTogether/
-├── css/
-│   └── style.css
-├── data/
-│   ├── books.json
-│   └── groups.xml
-├── database/
-│   └── schema.sql
-├── js/
-│   ├── account.js
-│   ├── books.js
-│   ├── chat.js
-│   ├── groups.js
-│   ├── shelf.js
-│   ├── swap.js
-│   └── ...
-├── php/
-│   ├── db.php
-│   ├── login.php
-│   ├── register.php
-│   ├── chat.php
-│   └── ...
-├── index.html
-├── books.html
-├── groups.html
-├── chat.html
-├── shelf.html
-├── swap.html
-├── account.html
-├── login.html
-└── register.html
+├── css/             Shared responsive styles, themes, and RTL layout
+├── data/            Seed catalogue data
+├── database/        MySQL schema and sample records
+├── js/              Page behavior, validation, chat, timer, and translations
+├── php/             PHP endpoints for accounts and application features
+├── uploads/         Avatar upload directory and Apache access rules
+├── *.html           Application pages
+└── README.md
 ```
 
-## 🎯 Project Goal
+## Main pages
 
-To create an interactive online community that encourages reading, helps readers connect, and provides tools for organizing and sharing their reading experiences.
+| Page | Purpose |
+| --- | --- |
+| `index.html` | Home page and project overview |
+| `books.html` | Browse and filter books |
+| `groups.html` | Find or manage reading groups and use the reading timer |
+| `chat.html` | Community, book-room, and private conversations |
+| `shelf.html` | Organize a personal reading shelf |
+| `swap.html` | List books and manage swap requests |
+| `account.html` | View and update a profile |
+| `login.html` / `register.html` | Sign in or create an account |
 
-## 👩‍💻 Author
+## Notes
 
-**Sohaila Heakl**
+- The reading helper is keyword-based; it does not use an AI service.
+- Book cover previews load from external book catalogue services and need an internet connection. The app does not host book files.
+- The reading timer is stored in the browser.
+- The database setup is designed for local development. This repository is not a production deployment guide; review authentication, session, database, and upload configuration before exposing a server publicly.
 
-ReadTogether — Designed & Developed by Sohaila Heakl.
+## Author
+
+Sohaila Heakl

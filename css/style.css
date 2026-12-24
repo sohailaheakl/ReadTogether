@@ -1,0 +1,1760 @@
+/* =====================================================
+   style.css  -  ReadTogether (one external file, all pages)
+   1 Colors (light + dark)    2 Base          3 Header + navigation
+   4 Hero + sections          5 Cards + books 6 Buttons + messages
+   7 Forms                    8 Groups        9 Chat
+   10 Swap                    11 Account      12 Guide bot
+   13 Footer                  14 Responsive (media queries)
+   Everything uses logical properties, so Arabic (right-to-left) works too.
+   ===================================================== */
+
+/* ---------- 1) Colors: light mode is the default ---------- */
+:root {
+    --bg: #eef1f8;
+    --surface: #ffffff;
+    --surface-2: #e4e9f5;
+    --text: #0b1020;
+    --muted: #4a5670;
+    --border: #c3cde0;
+    --primary: #4338ca;
+    --primary-hover: #3730a3;
+    --on-primary: #ffffff;
+    --accent: #f59e0b;
+    --hero-from: #312e81;
+    --hero-to: #6d28d9;
+    --error: #c81e1e;
+    --error-bg: #fde8e8;
+    --success: #0f7a3a;
+    --success-bg: #dcf5e6;
+    --info: #1e429f;
+    --info-bg: #e1ebfd;
+    --warn: #92580a;
+    --warn-bg: #fdf0d5;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.10), 0 8px 24px rgba(30, 41, 90, 0.10);
+    --shadow-hover: 0 4px 10px rgba(15, 23, 42, 0.14), 0 18px 36px rgba(30, 41, 90, 0.18);
+    --radius: 14px;
+}
+
+/* Dark mode: only the colors change, the rest of the CSS stays the same */
+:root[data-theme="dark"] {
+    --bg: #0a0f1e;
+    --surface: #131b30;
+    --surface-2: #1c2745;
+    --text: #e8ecf6;
+    --muted: #9aa8c4;
+    --border: #28345a;
+    --primary: #8b95fb;
+    --primary-hover: #aab1fd;
+    --on-primary: #0a0f1e;
+    --accent: #fbbf24;
+    --hero-from: #1e1b4b;
+    --hero-to: #3b2a8a;
+    --error: #ff8a8a;
+    --error-bg: #3d1619;
+    --success: #5ee38f;
+    --success-bg: #11301f;
+    --info: #9cc2ff;
+    --info-bg: #14274d;
+    --warn: #fbbf24;
+    --warn-bg: #3a2a0c;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.6), 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 2) Base styles ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+html[lang="ar"] body {
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+}
+
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 {
+    letter-spacing: 0;
+}
+
+p {
+    margin: 0 0 12px;
+}
+
+a {
+    color: var(--primary);
+}
+
+img {
+    max-width: 100%;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.small {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.emptyText {
+    color: var(--muted);
+    text-align: center;
+    padding: 24px 0;
+}
+
+/* ---------- 3) Header + navigation ---------- */
+#siteHeader {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(30, 41, 90, 0.06);
+    transition: background-color 0.25s;
+}
+
+.headerInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 70px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo svg {
+    width: 30px;
+    height: 30px;
+    color: var(--primary);
+}
+
+.logoText b {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+#mainNav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#mainNav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2px;
+}
+
+#mainNav ul a,
+.navLink {
+    display: block;
+    padding: 8px 12px;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+#mainNav ul a:hover,
+.navLink:hover {
+    color: var(--text);
+    background-color: var(--surface-2);
+}
+
+#mainNav ul a.active {
+    color: var(--primary);
+    background-color: var(--surface-2);
+}
+
+.authArea {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid var(--border);
+}
+
+.userChip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 4px;
+    padding-inline: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.iconButton:hover {
+    background-color: var(--border);
+}
+
+.iconButton svg {
+    width: 20px;
+    height: 20px;
+}
+
+.langSelect {
+    height: 40px;
+    padding: 0 10px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#themeToggle .iconSun  { display: none; }
+:root[data-theme="dark"] #themeToggle .iconSun  { display: block; }
+:root[data-theme="dark"] #themeToggle .iconMoon { display: none; }
+
+#menuButton {
+    display: none;
+}
+
+/* ---------- 4) Hero + page sections ---------- */
+main {
+    min-height: 70vh;
+    padding-bottom: 80px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    color: #ffffff;
+    text-align: center;
+    padding: 100px 24px 112px;
+}
+
+.hero::before,
+.hero::after {                   /* soft decorative circles */
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.hero::before { width: 420px; height: 420px; top: -160px; inset-inline-start: -120px; }
+.hero::after  { width: 300px; height: 300px; bottom: -140px; inset-inline-end: -60px; }
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+    font-weight: 800;
+    max-width: 780px;
+    margin: 0 auto 18px;
+}
+
+.hero p {
+    max-width: 640px;
+    margin: 0 auto 32px;
+    font-size: 1.15rem;
+    opacity: 0.92;
+}
+
+.hero .button {
+    margin: 6px;
+}
+
+section {
+    margin-top: 80px;
+}
+
+.sectionHead {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sectionHead h2 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.sectionHead p {
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.pageHead {
+    text-align: center;
+    padding: 56px 0 8px;
+}
+
+.pageHead h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+}
+
+.pageHead p {
+    color: var(--muted);
+}
+
+.quoteBox {
+    max-width: 780px;
+    margin: -52px auto 0;
+    position: relative;
+    z-index: 2;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-inline-start: 5px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 32px;
+    text-align: center;
+}
+
+.quoteBox #quoteText {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.quoteBox #quoteAuthor {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.steps,
+.features {
+    display: grid;
+    gap: 24px;
+}
+
+.steps    { grid-template-columns: repeat(3, 1fr); }
+.features { grid-template-columns: repeat(4, 1fr); }
+
+.step {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px 26px;
+}
+
+.step .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.step .icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.step h3 {
+    font-size: 1.12rem;
+}
+
+.step p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.ctaBanner {
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    color: #ffffff;
+    text-align: center;
+    border-radius: 22px;
+    padding: 60px 24px;
+}
+
+.ctaBanner h2 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.ctaBanner p {
+    opacity: 0.92;
+    max-width: 480px;
+    margin: 0 auto 24px;
+}
+
+.center {
+    text-align: center;
+    margin-top: 32px;
+}
+
+/* ---------- 5) Cards + books ---------- */
+.cardGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 26px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card h3 {
+    font-size: 1.08rem;
+    margin: 16px 0 2px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 0.93rem;
+}
+
+.cover {
+    position: relative;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.30));
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.cover img {                     /* the real book cover */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.groupCard .cover {
+    height: 170px;
+}
+
+.card .author {
+    margin: 0 0 10px;
+}
+
+.card .small {
+    margin: 2px 0;
+}
+
+.tag {
+    align-self: flex-start;
+    display: inline-block;
+    background-color: var(--surface-2);
+    color: var(--primary);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.tag.success, .tag.accepted { background-color: var(--success-bg); color: var(--success); }
+.tag.pending                { background-color: var(--warn-bg);    color: var(--warn); }
+.tag.declined               { background-color: var(--error-bg);   color: var(--error); }
+
+.buyRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0 14px;
+}
+
+.chip {
+    display: inline-block;
+    padding: 4px 11px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.chip:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.chip.preview {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.cardActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.card > .button {
+    margin-top: 14px;
+    align-self: flex-start;
+}
+
+.bar {
+    background-color: var(--surface-2);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+    margin: 8px 0 14px;
+}
+
+.bar .fill {
+    background-color: var(--primary);
+    height: 100%;
+    border-radius: 999px;
+}
+
+.bookNote {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* ---------- 6) Buttons + messages ---------- */
+.button {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border: 2px solid var(--primary);
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.15s;
+}
+
+.button:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.button.small {
+    padding: 7px 16px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+}
+
+.button.secondary {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+.button.secondary:hover {
+    background-color: var(--surface-2);
+    color: var(--primary-hover);
+}
+
+.button.danger {
+    background-color: transparent;
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.button.danger:hover {
+    background-color: var(--error-bg);
+}
+
+.hero .button,
+.ctaBanner .button {
+    background-color: #ffffff;
+    color: #3730a3;
+    border-color: #ffffff;
+}
+
+.hero .button.secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+.hero .button.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.button:disabled {
+    background-color: var(--surface-2);
+    border-color: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 18px 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.success { background-color: var(--success-bg); color: var(--success); }
+.message.error   { background-color: var(--error-bg);   color: var(--error); }
+.message.info    { background-color: var(--info-bg);    color: var(--info); }
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 32px 0 8px;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 12px 16px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 220px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+#bookCount {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- 7) Forms ---------- */
+.formBox {
+    max-width: 480px;
+    margin: 56px auto 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 36px;
+}
+
+.formBox.wide {
+    max-width: none;
+    margin: 0 0 24px;
+}
+
+.formBox h1, .formBox h2 {
+    font-weight: 800;
+}
+
+.formBox h1 { font-size: 1.8rem; }
+.formBox h2 { font-size: 1.3rem; }
+
+.formBox label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 16px;
+}
+
+.formBox input[type="text"],
+.formBox input[type="email"],
+.formBox input[type="password"],
+.formBox input[type="number"],
+.formBox input[type="date"],
+.formBox select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 6px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.15s;
+}
+
+.formBox input[readonly] {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.formBox input:focus,
+.formBox select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.formBox input.valid   { border-color: var(--success); }
+.formBox input.invalid { border-color: var(--error); }
+
+.error {
+    display: block;
+    color: var(--error);
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-height: 1.3em;
+    margin-top: 2px;
+}
+
+.checkLabel {
+    font-weight: 400 !important;
+    color: var(--muted);
+}
+
+.formBox > .button,
+.formBox form > .button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.formBox p.switch {
+    text-align: center;
+    color: var(--muted);
+    margin: 18px 0 0;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ---------- 8) Groups ---------- */
+.sectionBar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.createBox {
+    display: none;
+}
+
+.createBox .formBox {
+    margin: 20px auto 0;
+    max-width: 640px;
+}
+
+/* ---------- 9) Chat ---------- */
+.chatLayout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.roomsPanel,
+.chatMain {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.roomsPanel {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 640px;
+}
+
+.roomsPanel h3 { font-size: 1rem; margin: 0; }
+.roomsPanel h4 { font-size: 0.82rem; margin: 10px 0 0; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.roomsPanel input {
+    width: 100%;
+    padding: 9px 12px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+#roomList {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.roomButton {
+    width: 100%;
+    text-align: start;
+    padding: 9px 12px;
+    background: none;
+    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.roomButton:hover {
+    background-color: var(--surface-2);
+}
+
+.roomButton.active {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.chatMain {
+    display: flex;
+    flex-direction: column;
+    height: 640px;
+    padding: 18px;
+}
+
+.chatHead {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.chatHead h2 { font-size: 1.25rem; margin: 0 0 2px; }
+.chatHead p  { margin: 0; }
+
+.messagesWrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+#messages {
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px;
+}
+
+.messagesWrap .emptyText {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding-top: 80px;
+}
+
+.msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 82%;
+}
+
+.msg.mine {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.bubble {
+    background-color: var(--surface-2);
+    border-radius: 14px;
+    padding: 8px 14px;
+}
+
+.msg.mine .bubble {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.msg.mine .small {
+    color: inherit;
+    opacity: 0.8;
+}
+
+.msgHead { font-size: 0.85rem; }
+.msgText { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.chatForm {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.chatForm input {
+    flex: 1;
+    padding: 12px 14px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* ---------- 10) Swap ---------- */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 32px 0 24px;
+}
+
+.tabButton {
+    padding: 10px 22px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tabButton.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.ownerRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.miniForm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.miniForm input {
+    padding: 9px 12px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.swapCols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 12px;
+}
+
+.swapCols h3 {
+    font-size: 1.1rem;
+}
+
+.listRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.listRow.column {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.listRow .rowInfo { flex: 1; }
+.listRow .tag { margin: 0; }
+.rowButtons { display: flex; gap: 8px; }
+
+.contact {
+    padding: 6px 12px;
+    background-color: var(--success-bg);
+    color: var(--success);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* ---------- 11) Account + avatars ---------- */
+.avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.avatar.small { width: 34px; height: 34px; font-size: 0.9rem; }
+.avatar.large { width: 120px; height: 120px; font-size: 2.6rem; border: 4px solid var(--surface-2); }
+
+.accountGrid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 28px;
+    margin-top: 40px;
+    align-items: start;
+}
+
+.profileCard {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.profileCard #avatarBox {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.stats strong {
+    display: block;
+    font-size: 1.6rem;
+    color: var(--primary);
+}
+
+.photoRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.photoRow input[type="file"] {
+    max-width: 100%;
+    color: var(--muted);
+    font-family: inherit;
+}
+
+/* ---------- 12) Guide bot ---------- */
+.botWrapper {
+    position: fixed;
+    bottom: 20px;
+    inset-inline-end: 20px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.botButton {
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow: var(--shadow-hover);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.botButton:hover { transform: scale(1.08); }
+.botButton svg { width: 28px; height: 28px; }
+
+.botPanel {
+    display: none;
+    flex-direction: column;
+    width: 350px;
+    max-width: calc(100vw - 32px);
+    height: 480px;
+    max-height: calc(100vh - 120px);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-hover);
+    overflow: hidden;
+}
+
+.botPanel.open { display: flex; }
+
+.botHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    color: #ffffff;
+}
+
+.botClose {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+#botMessages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+}
+
+.botMsg {
+    max-width: 88%;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.botMsg.bot  { align-self: flex-start; background-color: var(--surface-2); }
+.botMsg.user { align-self: flex-end; background-color: var(--primary); color: var(--on-primary); }
+
+.botLink {
+    display: inline-block;
+    margin-top: 6px;
+    font-weight: 700;
+}
+
+.botChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+}
+
+.botForm {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px 14px;
+}
+
+.botForm input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+/* ---------- 12b) Live chat: people, online dot, unread numbers ---------- */
+.navBadge,
+.unreadBadge {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    margin-inline-start: 6px;
+    background-color: var(--error);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 20px;
+    text-align: center;
+}
+
+.navBadge:empty {
+    display: none;
+}
+
+.panelTabs {
+    display: flex;
+    gap: 6px;
+}
+
+.tabButton.small {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+}
+
+.scrollList {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.personRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 10px;
+    background: none;
+    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+
+.personRow:hover { background-color: var(--surface-2); }
+.personRow.active { background-color: var(--primary); color: var(--on-primary); }
+.personName { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.avatarWrap {
+    position: relative;
+    display: flex;
+}
+
+.dot {
+    position: absolute;
+    bottom: -1px;
+    inset-inline-end: -1px;
+    width: 12px;
+    height: 12px;
+    background-color: #94a3b8;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+}
+
+.dot.online { background-color: #22c55e; }
+
+.messageLink {
+    text-decoration: none;
+    margin-top: 8px;
+    align-self: flex-start;
+}
+
+/* ---------- 12c) Reading timer ---------- */
+.timerToggle {
+    margin-top: 10px;
+    align-self: flex-start;
+}
+
+.timerBox {
+    margin-top: 14px;
+    padding: 16px;
+    background-color: var(--surface-2);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.timerDisplay {
+    font-size: 2.8rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.timerDisplay.running {
+    color: var(--primary);
+}
+
+.timerLabel {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.timerPresets,
+.timerCustom,
+.timerButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.timerCustom input {
+    width: 90px;
+    padding: 6px 10px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.timerBox .small {
+    margin: 0 0 12px;
+}
+
+.timerMessage {
+    margin: 10px 0 0;
+    font-weight: 700;
+    color: var(--success);
+}
+
+.timerMessage:empty {
+    display: none;
+}
+
+/* ---------- 12d) My Shelf: drag and drop ---------- */
+.shelfLayout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.libraryPanel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+}
+
+.libraryPanel h3 {
+    font-size: 1.05rem;
+}
+
+.libraryPanel input {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.libraryList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 620px;
+    overflow-y: auto;
+}
+
+.shelfCols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.shelfCol h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05rem;
+}
+
+.countBadge {
+    padding: 0 9px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    line-height: 22px;
+}
+
+.dropZone {
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.shelfCol .dropZone {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 220px;
+    padding: 12px;
+    background-color: var(--surface-2);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+.dropZone.over {
+    background-color: var(--info-bg);
+    border: 2px dashed var(--primary);
+}
+
+.dropHint {
+    margin: auto;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.miniBook {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    cursor: grab;
+}
+
+.miniBook:active { cursor: grabbing; }
+.miniBook.dragging { opacity: 0.4; }
+
+.cover.thumb {
+    flex-shrink: 0;
+    width: 46px;
+    height: 66px;
+    padding: 2px;
+    font-size: 0.5rem;
+    border-radius: 5px;
+}
+
+.miniInfo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.miniInfo strong {
+    font-size: 0.88rem;
+    line-height: 1.3;
+}
+
+.moveSelect {
+    margin-top: 4px;
+    padding: 3px 6px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.78rem;
+}
+
+.trashZone {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    padding: 18px 36px;
+    background-color: var(--error-bg);
+    color: var(--error);
+    border: 2px dashed var(--error);
+    border-radius: 14px;
+    font-weight: 700;
+    z-index: 40;
+}
+
+[dir="rtl"] .trashZone { transform: translateX(50%); }
+.trashZone.visible { display: block; }
+.trashZone.over { background-color: var(--error); color: #ffffff; }
+
+/* profile photo drop box */
+.photoDrop {
+    position: relative;
+    margin-top: 8px;
+    padding: 28px 16px;
+    background-color: var(--bg);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.photoDrop.over {
+    background-color: var(--info-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.photoDrop input[type="file"] {         /* invisible, covers the whole box: a click opens the file chooser */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* ---------- 13) Footer ---------- */
+footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    padding: 44px 0 28px;
+    transition: background-color 0.25s;
+}
+
+.footerGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 28px;
+}
+
+.footerGrid h4 {
+    color: var(--text);
+    margin: 0 0 10px;
+}
+
+.footerGrid ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footerGrid li + li {
+    margin-top: 6px;
+}
+
+.footerGrid a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.footerGrid a:hover {
+    color: var(--primary);
+}
+
+.footerGrid .logo {
+    color: var(--text);
+}
+
+.footerGrid p {
+    max-width: 300px;
+    margin: 8px 0 0;
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    font-size: 0.85rem;
+    text-align: center;
+    margin: 0;
+}
+
+/* ---------- 14) Responsive design ---------- */
+
+@media (max-width: 1000px) {
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .swapCols { grid-template-columns: 1fr; }
+}
+
+/* The menu becomes a button (the header has 6 links) */
+@media (max-width: 1080px) {
+    #menuButton {
+        display: flex;
+    }
+
+    #mainNav {
+        display: none;               /* hidden until the menu button is clicked */
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 24px 18px;
+    }
+
+    #mainNav.open {
+        display: flex;
+    }
+
+    #mainNav ul {
+        flex-direction: column;
+    }
+
+    .authArea {
+        padding: 12px 0 0;
+        margin-top: 8px;
+        border-inline-start: none;
+        border-top: 1px solid var(--border);
+    }
+}
+
+/* Tablets and phones */
+@media (max-width: 860px) {
+    .hero { padding: 70px 20px 90px; }
+
+    .quoteBox {
+        margin: -40px 16px 0;
+        padding: 20px;
+    }
+
+    .steps,
+    .accountGrid,
+    .shelfLayout,
+    .chatLayout { grid-template-columns: 1fr; }
+
+    .shelfCols { grid-template-columns: 1fr; }
+    .libraryList { max-height: 320px; }
+
+    .roomsPanel { height: 280px; }
+    .chatMain   { height: 560px; }
+
+    section { margin-top: 56px; }
+}
+
+/* Small phones */
+@media (max-width: 520px) {
+    .container { padding: 0 16px; }
+
+    .formBox {
+        margin: 28px 0 0;
+        padding: 24px 20px;
+    }
+
+    .formRow,
+    .features { grid-template-columns: 1fr; }
+
+    .cardGrid { grid-template-columns: 1fr; }
+
+    .footerGrid { flex-direction: column; }
+
+    .logoText { font-size: 1.1rem; }
+}

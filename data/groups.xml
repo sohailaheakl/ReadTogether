@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<groups>
+  <group id="1" joined="0">
+    <name>Midnight Alchemists</name>
+    <book>The Alchemist</book>
+    <isbn>9780062315007</isbn>
+    <description>A relaxed group discussing one chapter every week.</description>
+    <members>12</members>
+    <max>20</max>
+    <start>2027-01-10</start>
+  </group>
+  <group id="2" joined="0">
+    <name>Habit Builders</name>
+    <book>Atomic Habits</book>
+    <isbn>9780735211292</isbn>
+    <description>Read together, then share the habit you tried that week.</description>
+    <members>15</members>
+    <max>15</max>
+    <start>2027-01-17</start>
+  </group>
+  <group id="3" joined="0">
+    <name>Dystopia Club</name>
+    <book>1984</book>
+    <isbn>9780451524935</isbn>
+    <description>Deep discussions about freedom, power and truth.</description>
+    <members>5</members>
+    <max>12</max>
+    <start>2027-02-01</start>
+  </group>
+  <group id="4" joined="0">
+    <name>Code Craft Circle</name>
+    <book>Clean Code</book>
+    <isbn>9780132350884</isbn>
+    <description>For students and developers who want to write cleaner code.</description>
+    <members>7</members>
+    <max>10</max>
+    <start>2027-02-08</start>
+  </group>
+  <group id="5" joined="0">
+    <name>Cairo Stories</name>
+    <book>Palace Walk</book>
+    <isbn>9780385264662</isbn>
+    <description>Reading Mahfouz together and talking about old Cairo.</description>
+    <members>4</members>
+    <max>15</max>
+    <start>2027-02-15</start>
+  </group>
+</groups>

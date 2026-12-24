@@ -1,0 +1,4 @@
+# Files with PHP extensions can never be opened from this folder (security)
+<FilesMatch "\.(php|phtml|php3|php5|phar)$">
+    Require all denied
+</FilesMatch>
