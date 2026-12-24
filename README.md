@@ -1,4 +1,4 @@
-﻿# ReadTogether
+# ReadTogether
 
 A bilingual social reading web app that helps readers discover books, join reading groups, chat with other readers, organize a personal shelf, and arrange book swaps.
 
